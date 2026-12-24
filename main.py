@@ -20,7 +20,8 @@ from os import environ, listdir, makedirs
 _LETTER = [bytes([i]) for i in range(256)]
 # Count text -> int for every count under 1000; larger counts fall back
 # to int() for the whole line (they are rare by the brief's own bounds).
-_COUNT = {str(i).encode(): i for i in range(1, 1000)}
+_COUNT_LIMIT = 1000  # counts >= this take the int() fallback path in main()
+_COUNT = {str(i).encode(): i for i in range(1, _COUNT_LIMIT)}
 # Translate table: every lowercase letter becomes a comma, digits stay.
 _LETTER_TO_COMMA = bytes(44 if 97 <= i <= 122 else i for i in range(256))
 
